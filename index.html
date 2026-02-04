@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaLibrary | Intelligent Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for modern iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="library"></i>
+                <span>LuminaLibrary</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="books">
+                    <i data-lucide="book-open"></i>
+                    <span>Books</span>
+                </a>
+                <a href="#" class="nav-item" data-view="members">
+                    <i data-lucide="users"></i>
+                    <span>Members</span>
+                </a>
+                <a href="#" class="nav-item" data-view="borrowing">
+                    <i data-lucide="clock"></i>
+                    <span>Borrowing</span>
+                </a>
+                <a href="#" class="nav-item" data-view="reports">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>Reports</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Admin">
+                    <div class="user-info">
+                        <p class="name">Admin User</p>
+                        <p class="role">Librarian</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search books, members, or records..." id="global-search">
+                </div>
+                <div class="header-actions">
+                    <div class="notification-wrapper">
+                        <button class="icon-btn" id="notif-btn" title="Notifications">
+                            <i data-lucide="bell"></i>
+                            <span class="badge" id="notif-badge"></span>
+                        </button>
+                        <div class="notification-dropdown glass hidden" id="notif-dropdown">
+                            <div class="notif-header">
+                                <h3>Notifications</h3>
+                                <button class="text-btn small" onclick="clearNotifications()">Clear all</button>
+                            </div>
+                            <div class="notif-list" id="notif-list">
+                                <p class="empty-msg">No new notifications</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="primary-btn" id="add-book-btn">
+                        <i data-lucide="plus"></i>
+                        <span>Add Book</span>
+                    </button>
+                </div>
+            </header>
+
+            <div id="view-container">
+                <!-- Views will be dynamically loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-container" class="modal-overlay hidden">
+        <div class="modal-content glass">
+            <!-- Modal Content Injector -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
